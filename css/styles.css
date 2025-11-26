@@ -44,6 +44,7 @@ body {
 /* Меню */
 .header-menu {
   margin-left: 40px;
+  margin-right: 40px;
 }
 
 .header-menu ul {
@@ -126,6 +127,7 @@ body {
 /* Список контактів праворуч */
 .footer-info {
   text-align: right;
+  margin-right: 15px;
 }
 
 .footer-info ul {
