@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Програмування вебзастосувань</title>
+    <title>ПВЗ Лабораторна 5</title>
     <link rel="stylesheet" href="css\styles.css">
 </head>
 
 <body>
     <div class="container">
-        <!-- HEADER -->
+        <!-- HEADER блок 1-->
         <header class="block block1">
             <div class="header-inner">
                 <h1>My Web Portal</h1>
@@ -26,10 +26,23 @@
                     <li><a href="page5.html">Контакти</a></li>
                 </ul>
             </nav>
+
+            <!-- Пункт 5 – посилання для списку в блоці 1 -->
+            <p style="margin-top: 20px;">
+                <a href="#" class="create-list" data-block="1">Створити нумерований список в блоці 1</a>
+            </p>
         </header>
 
         <!-- CONTENT -->
         <aside class="block block2">
+            <p><a href="#" class="create-list" data-block="2">Створити нумерований список в блоці 2</a></p>
+
+            <!-- Пункт 4 – радіокнопка курсиву -->
+            <div style="margin: 15px 0;">
+                <label>
+                    <input type="radio" name="italic"> Увімкнути курсив при наведенні (зберігається)
+                </label>
+            </div>
             <p>Додаткова інформація або реклама.</p>
             <p>
                 What is Lorem Ipsum?
@@ -43,6 +56,7 @@
         </aside>
 
         <main class="block block3">
+            <p><a href="#" class="create-list" data-block="3">Створити нумерований список в блоці 3</a></p>
             <p>Основний контент сторінки — тут текст, фото або описи.</p>
             <p>
                 Why do we use it?
@@ -53,9 +67,22 @@
                 search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have
                 evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
             </p>
+
+            <!-- Пункт 2 – площа ромба -->
+            <div id="rhombus-result" style="margin:20px 0; font-weight:bold; color:#d00;"></div>
+
+            <!-- Пункт 3 – перевірка трикутника -->
+            <div id="triangle-check" style="margin-top:25px; padding:15px; border:2px solid #333; border-radius:8px; background:#f9f9f9;">
+                <h3>Перевірка можливості побудови трикутника</h3>
+                <input type="number" id="a" placeholder="Сторона a" style="margin:5px; padding:8px; width:80px;">
+                <input type="number" id="b" placeholder="Сторона b" style="margin:5px; padding:8px; width:80px;">
+                <input type="number" id="c" placeholder="Сторона c" style="margin:5px; padding:8px; width:80px;">
+                <button id="check-triangle" style="margin:10px 5px; padding:8px 15px;">Перевірити</button>
+            </div>
         </main>
 
         <aside class="block block4">
+            <p><a href="#" class="create-list" data-block="4">Створити нумерований список в блоці 4</a></p>
             <p>Додаткова інформація або реклама.</p>
             <p>
                 Where does it come from?
@@ -71,6 +98,7 @@
         </aside>
 
         <section class="block block5">
+            <p><a href="#" class="create-list" data-block="5">Створити нумерований список в блоці 5</a></p>
             <p>Додатковий контент або новини.</p>
             <p>
                 The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested.
@@ -79,7 +107,7 @@
             </p>
         </section>
 
-        <!-- FOOTER -->
+        <!-- FOOTER блок 6-->
         <footer class="block block6">
             <div class="footer-inner">
                 <h2>Contacts</h2>
@@ -91,9 +119,17 @@
                     <li>Телефон: +380 11 222 33 44</li>
                 </ul>
             </div>
+
+            <!-- Пункт 5 – посилання для списку в футері -->
+            <p style="margin-top: 20px;">
+                <a href="#" class="create-list" data-block="6">Створити нумерований список в блоці 6</a>
+            </p>
         </footer>
 
     </div>
+
+    <!-- Підключення скрипту -->
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>

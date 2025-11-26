@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('rhombus-result').textContent = 
     `Площа ромба: ${area} (d₁ = ${d1}, d₂ = ${d2})`;
 
-  // 3. Перевірка можливості побудови трикутника + cookies
+    // 3. Перевірка трикутника + cookies — ПРАВИЛЬНА РЕАЛІЗАЦІЯ
   const triangleDiv = document.getElementById('triangle-check');
 
   const setCookie = (name, value, days = 365) => {
@@ -35,23 +35,35 @@ document.addEventListener('DOMContentLoaded', () => {
     document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
   };
 
+  // Якщо cookie вже є — приховуємо форму і питаємо про видалення
   if (getCookie('triangleResult')) {
     const savedResult = getCookie('triangleResult');
+    
+    // Форма завжди прихована, якщо є cookie
+    triangleDiv.style.display = 'none';
+
     const userChoice = confirm(`${savedResult}\n\nВидалити збережені дані з cookies?`);
+    
     if (userChoice) {
+      // Підтвердив — видаляємо і повертаємо форму
       deleteCookie('triangleResult');
       location.reload();
     } else {
+      // Відмовився — залишаємо cookie і тримаємо форму прихованою
       alert('Дані залишено в cookies. Перезавантажте сторінку ще раз, щоб ввести нові значення.');
+      // Форма залишається прихованою — це правильно!
     }
   } else {
+    // Cookie немає — показуємо форму і вішаємо обробник
+    triangleDiv.style.display = 'block'; // на всяк випадок
+
     document.getElementById('check-triangle').addEventListener('click', () => {
       const a = parseFloat(document.getElementById('a').value);
       const b = parseFloat(document.getElementById('b').value);
       const c = parseFloat(document.getElementById('c').value);
 
       if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
-        alert('Будь ласка, введіть додатні числа!');
+        alert('Введіть додатні числа!');
         return;
       }
 
@@ -60,6 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       alert(resultMsg);
       setCookie('triangleResult', resultMsg);
+
+      // Після першої перевірки — ховаємо форму (бо тепер cookie є)
       triangleDiv.style.display = 'none';
     });
   }
@@ -97,50 +111,56 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Клік по посиланню «Створити нумерований список»
-  document.querySelectorAll('.create-list').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const blockNum = link.dataset.block;
-      const block = document.querySelector(`.block${blockNum}`);
+document.querySelectorAll('.create-list').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const blockNum = link.dataset.block;
+    const block = document.querySelector(`.block${blockNum}`);
 
-      block.innerHTML = `
-        <input type="text" id="item-${blockNum}" placeholder="Введіть пункт списку">
-        <button data-add="${blockNum}">Додати</button>
-        <button data-save="${blockNum}">Зберегти в localStorage</button>
-        <ol id="list-${blockNum}"></ol>
-      `;
+    block.innerHTML = `
+      <input type="text" id="item-${blockNum}" placeholder="Введіть пункт списку">
+      <button data-add="${blockNum}">Додати</button>
+      <button data-save="${blockNum}">Зберегти в localStorage</button>
+      
+      <!-- Ось тут додаємо кнопку очищення -->
+      <button data-clear="${blockNum}" style="background:#c33; color:white; margin-left:8px; padding:8px 12px; border:none; border-radius:4px; cursor:pointer;">
+        Очистити список і повернути початковий вміст
+      </button>
+      
+      <ol id="list-${blockNum}"></ol>
+    `;
 
-      // Відновлюємо збережений список (якщо є)
-      const savedHTML = localStorage.getItem(`listBlock${blockNum}`);
-      if (savedHTML) {
-        document.getElementById(`list-${blockNum}`).innerHTML = savedHTML;
+    // Відновлюємо збережений список (якщо є)
+    const savedHTML = localStorage.getItem(`listBlock${blockNum}`);
+    if (savedHTML) {
+      document.getElementById(`list-${blockNum}`).innerHTML = savedHTML;
+      applyZebra(`list-${blockNum}`);
+    }
+
+    // Додавання нового пункту
+    document.querySelector(`[data-add="${blockNum}"]`).addEventListener('click', () => {
+      const input = document.getElementById(`item-${blockNum}`);
+      const text = input.value.trim();
+      if (text) {
+        const li = document.createElement('li');
+        li.textContent = text;
+        document.getElementById(`list-${blockNum}`).appendChild(li);
+        input.value = '';
         applyZebra(`list-${blockNum}`);
       }
+    });
 
-      // Додавання нового пункту
-      document.querySelector(`[data-add="${blockNum}"]`).addEventListener('click', () => {
-        const input = document.getElementById(`item-${blockNum}`);
-        const text = input.value.trim();
-        if (text) {
-          const li = document.createElement('li');
-          li.textContent = text;
-          document.getElementById(`list-${blockNum}`).appendChild(li);
-          input.value = '';
-          applyZebra(`list-${blockNum}`);
-        }
-      });
-
-      // Збереження списку
-      document.querySelector(`[data-save="${blockNum}"]`).addEventListener('click', () => {
-        const currentHTML = document.getElementById(`list-${blockNum}`).innerHTML;
-        localStorage.setItem(`listBlock${blockNum}`, currentHTML);
-        alert('Список успішно збережено!');
-      });
+    // Збереження списку
+    document.querySelector(`[data-save="${blockNum}"]`).addEventListener('click', () => {
+      const currentHTML = document.getElementById(`list-${blockNum}`).innerHTML;
+      localStorage.setItem(`listBlock${blockNum}`, currentHTML);
+      alert('Список успішно збережено!');
     });
   });
+});
 
   // При завантаженні сторінки — відновлюємо всі збережені списки
-  for (let i = 1; i <= 6; i++) {
+  /*for (let i = 1; i <= 6; i++) {
     const saved = localStorage.getItem(`listBlock${i}`);
     if (saved) {
       const block = document.querySelector(`.block${i}`);
@@ -148,6 +168,60 @@ document.addEventListener('DOMContentLoaded', () => {
         block.innerHTML = `<ol id="list-${i}">${saved}</ol>`;
         applyZebra(`list-${i}`);
       }
+    }
+  }
+    */
+     // При завантаженні сторінки — відновлюємо всі збережені списки + додаємо кнопки!
+  for (let i = 1; i <= 6; i++) {
+    const saved = localStorage.getItem(`listBlock${i}`);
+    if (saved) {
+      const block = document.querySelector(`.block${i}`);
+      if (block) {
+        block.innerHTML = `
+          <div style="margin-bottom: 10px;">
+            <input type="text" id="item-${i}" placeholder="Введіть новий пункт (якщо треба)">
+            <button data-add="${i}">Додати</button>
+            <button data-save="${i}">Оновити збереження</button>
+            <button data-clear="${i}" style="background:#c33; color:white; margin-left:8px; padding:8px 12px; border:none; border-radius:4px;">
+              Очистити список і повернути початковий вигляд
+            </button>
+          </div>
+          <ol id="list-${i}">${saved}</ol>
+        `;
+
+        // Зебра
+        applyZebra(`list-${i}`);
+
+        // Додавання нового пункту
+        document.querySelector(`[data-add="${i}"]`).onclick = () => {
+          const input = document.getElementById(`item-${i}`);
+          const text = input.value.trim();
+          if (text) {
+            const li = document.createElement('li');
+            li.textContent = text;
+            document.getElementById(`list-${i}`).appendChild(li);
+            input.value = '';
+            applyZebra(`list-${i}`);
+          }
+        };
+
+        // Оновлення збереження
+        document.querySelector(`[data-save="${i}"]`).onclick = () => {
+          localStorage.setItem(`listBlock${i}`, document.getElementById(`list-${i}`).innerHTML);
+          alert('Список оновлено!');
+        };
+      }
+    }
+  }
+});
+
+// УНІВЕРСАЛЬНА КНОПКА ОЧИЩЕННЯ (додай в самий кінець script.js)
+document.addEventListener('click', function(e) {
+  if (e.target.hasAttribute('data-clear')) {
+    const num = e.target.getAttribute('data-clear');
+    if (confirm(`Очистити збережений список у блоці ${num} і повернути початковий вигляд?`)) {
+      localStorage.removeItem(`listBlock${num}`);
+      location.reload(); // просте і надійне рішення
     }
   }
 });
