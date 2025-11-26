@@ -1,6 +1,3 @@
-// js/script.js
-// Лаба №5, варіант 4 — повністю робочий скрипт
-
 document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Міняємо місцями вміст блоку 1 (header) і блоку 6 (footer)
@@ -17,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('rhombus-result').textContent = 
     `Площа ромба: ${area} (d₁ = ${d1}, d₂ = ${d2})`;
 
-    // 3. Перевірка трикутника + cookies — ПРАВИЛЬНА РЕАЛІЗАЦІЯ
+    // 3. Перевірка трикутника + cookies
   const triangleDiv = document.getElementById('triangle-check');
 
   const setCookie = (name, value, days = 365) => {
@@ -171,7 +168,7 @@ document.querySelectorAll('.create-list').forEach(link => {
     }
   }
     */
-     // При завантаженні сторінки — відновлюємо всі збережені списки + додаємо кнопки!
+     // При завантаженні сторінки — відновлюємо всі збережені списки + додаємо кнопки
   for (let i = 1; i <= 6; i++) {
     const saved = localStorage.getItem(`listBlock${i}`);
     if (saved) {
@@ -215,13 +212,13 @@ document.querySelectorAll('.create-list').forEach(link => {
   }
 });
 
-// УНІВЕРСАЛЬНА КНОПКА ОЧИЩЕННЯ (додай в самий кінець script.js)
+// УНІВЕРСАЛЬНА КНОПКА ОЧИЩЕННЯ 
 document.addEventListener('click', function(e) {
   if (e.target.hasAttribute('data-clear')) {
     const num = e.target.getAttribute('data-clear');
     if (confirm(`Очистити збережений список у блоці ${num} і повернути початковий вигляд?`)) {
       localStorage.removeItem(`listBlock${num}`);
-      location.reload(); // просте і надійне рішення
+      location.reload(); 
     }
   }
 });
